@@ -1258,6 +1258,35 @@ a:hover {
   border-color: var(--primary);
 }
 
+.form-field--error input {
+  border-color: #ef4444;
+}
+
+.form-field--error input:focus {
+  border-color: #ef4444;
+}
+
+.form-field--valid input {
+  border-color: #22c55e;
+}
+
+.form-field--valid input:focus {
+  border-color: #22c55e;
+}
+
+.form-hint {
+  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+}
+
+.form-hint--error {
+  color: #ef4444;
+}
+
+.form-hint--valid {
+  color: #16a34a;
+}
+
 .pickup-options {
   display: flex;
   flex-direction: column;

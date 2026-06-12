@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import { PHONE_PREFIX, formatUaPhone, validateUaPhone } from '../utils/phone';
 
 const TIME_SLOTS = [
   '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
@@ -14,11 +15,12 @@ export default function Checkout() {
 
   const [form, setForm] = useState({
     name: '',
-    phone: '',
+    phone: PHONE_PREFIX,
     pickupType: 'fastest',
     pickupTime: '12:00',
     comment: '',
   });
+  const [phoneTouched, setPhoneTouched] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [orderId, setOrderId] = useState('');
   const [loading, setLoading] = useState(false);
@@ -37,13 +39,43 @@ export default function Checkout() {
     );
   }
 
+  const phoneValidation = validateUaPhone(form.phone);
+  const showPhoneFeedback = phoneTouched && form.phone !== PHONE_PREFIX;
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handlePhoneChange = (e) => {
+    setPhoneTouched(true);
+    setForm((prev) => ({ ...prev, phone: formatUaPhone(e.target.value) }));
+  };
+
+  const handlePhoneFocus = () => {
+    if (!form.phone) {
+      setForm((prev) => ({ ...prev, phone: PHONE_PREFIX }));
+    }
+  };
+
+  const handlePhoneKeyDown = (e) => {
+    const prefixLen = PHONE_PREFIX.length;
+    const pos = e.target.selectionStart;
+
+    if ((e.key === 'Backspace' || e.key === 'Delete') && pos <= prefixLen) {
+      e.preventDefault();
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setPhoneTouched(true);
+
+    if (!phoneValidation.valid) {
+      setError('Перевірте номер телефону');
+      return;
+    }
+
     setError('');
     setLoading(true);
 
@@ -127,16 +159,34 @@ export default function Checkout() {
               />
             </label>
 
-            <label className="form-field">
+            <label
+              className={`form-field ${
+                showPhoneFeedback
+                  ? phoneValidation.valid
+                    ? 'form-field--valid'
+                    : 'form-field--error'
+                  : ''
+              }`}
+            >
               <span>Телефон *</span>
               <input
                 type="tel"
                 name="phone"
                 value={form.phone}
-                onChange={handleChange}
-                placeholder="+38 (0__) ___-__-__"
+                onChange={handlePhoneChange}
+                onFocus={handlePhoneFocus}
+                onKeyDown={handlePhoneKeyDown}
+                onBlur={() => setPhoneTouched(true)}
+                placeholder="+380 67 123 45 67"
+                inputMode="numeric"
+                autoComplete="tel"
                 required
               />
+              {showPhoneFeedback && (
+                <span className={`form-hint ${phoneValidation.valid ? 'form-hint--valid' : 'form-hint--error'}`}>
+                  {phoneValidation.message}
+                </span>
+              )}
             </label>
 
             <h3>Спосіб отримання</h3>
@@ -217,7 +267,11 @@ export default function Checkout() {
               <span className="checkout-total__price">{totalPrice} ₴</span>
             </div>
 
-            <button type="submit" className="btn btn--primary btn--full" disabled={loading}>
+            <button
+              type="submit"
+              className="btn btn--primary btn--full"
+              disabled={loading || !phoneValidation.valid}
+            >
               {loading ? 'Оформлення...' : 'Оформити замовлення'}
             </button>
 
