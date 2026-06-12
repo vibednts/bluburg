@@ -1,0 +1,14 @@
+{
+  "name": "bluburg-server",
+  "version": "1.0.0",
+  "description": "Backend API для BLUburg",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}
