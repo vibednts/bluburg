@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import CartDrawer from './components/CartDrawer';
 import Home from './pages/Home';
 import Menu from './pages/Menu';
 import About from './pages/About';
@@ -24,6 +25,7 @@ export default function App() {
             <Route path="/checkout" element={<Checkout />} />
           </Routes>
           <Footer />
+          <CartDrawer />
         </div>
       </BrowserRouter>
     </CartProvider>

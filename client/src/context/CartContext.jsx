@@ -1,4 +1,4 @@
-import { createContext, useContext, useReducer, useEffect } from 'react';
+import { createContext, useContext, useReducer, useEffect, useState, useCallback } from 'react';
 
 const CartContext = createContext(null);
 const STORAGE_KEY = 'bluburg-cart';
@@ -64,6 +64,10 @@ function getItemPrice(item) {
 
 export function CartProvider({ children }) {
   const [cart, dispatch] = useReducer(cartReducer, []);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
+  const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
 
   useEffect(() => {
     try {
@@ -80,6 +84,7 @@ export function CartProvider({ children }) {
 
   const addItem = (burger, addons = [], quantity = 1) => {
     dispatch({ type: 'ADD_ITEM', payload: { burger, addons, quantity } });
+    setIsDrawerOpen(true);
   };
 
   const updateQuantity = (id, quantity) => {
@@ -106,6 +111,9 @@ export function CartProvider({ children }) {
         totalItems,
         totalPrice,
         getItemPrice,
+        isDrawerOpen,
+        openDrawer,
+        closeDrawer,
       }}
     >
       {children}

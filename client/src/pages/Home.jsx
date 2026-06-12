@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom';
 import { burgers, advantages, whyUs, restaurant } from '../data/burgers';
 import BurgerCarousel from '../components/BurgerCarousel';
 
+// Збільшуй версію після заміни файлу hero-burger.jpg — інакше браузер покаже стару кешовану картинку
+const HERO_IMAGE = `/images/hero-burger.jpg?v=2`;
+
 export default function Home() {
   return (
     <main>
@@ -25,7 +28,7 @@ export default function Home() {
           </div>
           <div className="hero__visual bento-card">
             <img
-              src="https://images.unsplash.com/photo-1572802419224-296b0aeee0df?w=700&h=500&fit=crop"
+              src={HERO_IMAGE}
               alt="Бургер BLUburg"
               className="hero__image"
             />
