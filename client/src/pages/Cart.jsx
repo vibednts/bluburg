@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import Price from '../components/Price';
 
 export default function Cart() {
   const { cart, updateQuantity, removeItem, totalPrice, getItemPrice } = useCart();
@@ -39,7 +40,7 @@ export default function Cart() {
                       + {item.addons.map((a) => a.name).join(', ')}
                     </p>
                   )}
-                  <span className="cart-item__price">{getItemPrice(item)} ₴</span>
+                  <Price amount={getItemPrice(item)} className="cart-item__price" />
                 </div>
                 <div className="cart-item__controls">
                   <div className="quantity-control">
@@ -66,11 +67,11 @@ export default function Cart() {
             <h3>Підсумок</h3>
             <div className="cart-summary__row">
               <span>Товари</span>
-              <span>{totalPrice} ₴</span>
+              <Price amount={totalPrice} />
             </div>
             <div className="cart-summary__total">
               <span>До сплати</span>
-              <span>{totalPrice} ₴</span>
+              <Price amount={totalPrice} />
             </div>
             <Link to="/checkout" className="btn btn--primary btn--full">
               Перейти до оформлення

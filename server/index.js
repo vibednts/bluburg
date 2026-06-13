@@ -115,6 +115,31 @@ app.get('/api/restaurant', (_req, res) => {
   res.json(restaurant);
 });
 
+function getPrivatBankDate(date = new Date()) {
+  const dd = String(date.getDate()).padStart(2, '0');
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const yyyy = date.getFullYear();
+  return `${dd}.${mm}.${yyyy}`;
+}
+
+app.get('/api/exchange-rates', async (req, res) => {
+  const date = req.query.date || getPrivatBankDate();
+
+  try {
+    const url = `https://api.privatbank.ua/p24api/exchange_rates?date=${encodeURIComponent(date)}`;
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      return res.status(502).json({ error: 'Помилка отримання курсу від ПриватБанку' });
+    }
+
+    const data = await response.json();
+    res.json(data);
+  } catch {
+    res.status(502).json({ error: 'Не вдалось підключитись до API ПриватБанку' });
+  }
+});
+
 app.post('/api/orders', (req, res) => {
   const { customerName, phone, items, pickupType, pickupTime, comment, total } = req.body;
 

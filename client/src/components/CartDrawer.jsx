@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
+import Price from './Price';
 
 export default function CartDrawer() {
   const {
@@ -68,7 +69,7 @@ export default function CartDrawer() {
                     {item.addons.length > 0 && (
                       <small>+ {item.addons.map((a) => a.name).join(', ')}</small>
                     )}
-                    <span className="cart-drawer__item-price">{getItemPrice(item)} ₴</span>
+                    <Price amount={getItemPrice(item)} className="cart-drawer__item-price" />
                   </div>
                   <div className="cart-drawer__item-actions">
                     <div className="quantity-control quantity-control--sm">
@@ -94,7 +95,7 @@ export default function CartDrawer() {
             <div className="cart-drawer__footer">
               <div className="cart-drawer__total">
                 <span>Разом</span>
-                <strong>{totalPrice} ₴</strong>
+                <strong><Price amount={totalPrice} /></strong>
               </div>
               <button className="btn btn--primary btn--full" onClick={goToCart}>
                 Перейти до замовлення

@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
+import { CurrencyProvider } from './context/CurrencyContext';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
@@ -12,8 +13,9 @@ import Checkout from './pages/Checkout';
 
 export default function App() {
   return (
-    <CartProvider>
-      <BrowserRouter>
+    <CurrencyProvider>
+      <CartProvider>
+        <BrowserRouter>
         <div className="app">
           <Header />
           <Routes>
@@ -27,7 +29,8 @@ export default function App() {
           <Footer />
           <CartDrawer />
         </div>
-      </BrowserRouter>
-    </CartProvider>
+        </BrowserRouter>
+      </CartProvider>
+    </CurrencyProvider>
   );
 }

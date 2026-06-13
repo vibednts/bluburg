@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import Price from './Price';
 
 export default function BurgerCarousel({ burgers }) {
   const [current, setCurrent] = useState(0);
@@ -32,7 +33,7 @@ export default function BurgerCarousel({ burgers }) {
               <h3>{burger.name}</h3>
               <p>{burger.description}</p>
               <div className="carousel__bottom">
-                <span className="carousel__price">{burger.price} ₴</span>
+                <Price amount={burger.price} className="carousel__price" />
                 <Link to="/menu" className="btn btn--primary">Переглянути меню</Link>
               </div>
             </div>

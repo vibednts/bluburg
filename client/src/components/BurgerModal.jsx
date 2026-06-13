@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { addons } from '../data/burgers';
 import { useCart } from '../context/CartContext';
+import Price from './Price';
 
 export default function BurgerModal({ burger, onClose }) {
   const { addItem } = useCart();
@@ -56,7 +57,7 @@ export default function BurgerModal({ burger, onClose }) {
                       onChange={() => toggleAddon(addon)}
                     />
                     <span>{addon.name}</span>
-                    <span className="addon-chip__price">+{addon.price} ₴</span>
+                    <span className="addon-chip__price">+<Price amount={addon.price} /></span>
                   </label>
                 ))}
               </div>
@@ -70,7 +71,7 @@ export default function BurgerModal({ burger, onClose }) {
               </div>
               <div className="modal__total">
                 <span className="modal__total-label">Разом:</span>
-                <span className="modal__total-price">{total} ₴</span>
+                <Price amount={total} className="modal__total-price" />
               </div>
               <button className="btn btn--primary btn--full" onClick={handleAdd}>
                 Додати в кошик

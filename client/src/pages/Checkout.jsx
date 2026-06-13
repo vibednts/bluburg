@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { PHONE_PREFIX, formatUaPhone, validateUaPhone } from '../utils/phone';
+import Price from '../components/Price';
 
 const TIME_SLOTS = [
   '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
@@ -257,14 +258,14 @@ export default function Checkout() {
                     )}
                     <span className="checkout-item__qty"> × {item.quantity}</span>
                   </div>
-                  <span>{getItemPrice(item)} ₴</span>
+                  <Price amount={getItemPrice(item)} />
                 </div>
               ))}
             </div>
 
             <div className="checkout-total">
               <span>Сума замовлення</span>
-              <span className="checkout-total__price">{totalPrice} ₴</span>
+              <Price amount={totalPrice} className="checkout-total__price" />
             </div>
 
             <button

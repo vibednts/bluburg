@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import BurgerModal from './BurgerModal';
+import Price from './Price';
 
 export default function BurgerCard({ burger }) {
   const { addItem } = useCart();
@@ -17,7 +18,7 @@ export default function BurgerCard({ burger }) {
           <h3 className="burger-card__name">{burger.name}</h3>
           <p className="burger-card__desc">{burger.description}</p>
           <div className="burger-card__footer">
-            <span className="burger-card__price">{burger.price} ₴</span>
+            <Price amount={burger.price} className="burger-card__price" />
             <div className="burger-card__actions">
               <button className="btn btn--outline btn--sm" onClick={() => setShowModal(true)}>
                 Деталі
