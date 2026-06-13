@@ -70,7 +70,7 @@ export default function About() {
             <h3>Цифри BLUburg</h3>
             <div className="about-stats">
               <div className="about-stat">
-                <span className="about-stat__num">6+</span>
+                <span className="about-stat__num">6</span>
                 <span className="about-stat__label">видів бургерів</span>
               </div>
               <div className="about-stat">
@@ -78,8 +78,8 @@ export default function About() {
                 <span className="about-stat__label">свіжі інгредієнти</span>
               </div>
               <div className="about-stat">
-                <span className="about-stat__num">15</span>
-                <span className="about-stat__label">хв середній час</span>
+                <span className="about-stat__num">15 хвилин</span>
+                <span className="about-stat__label">середній час приготування</span>
               </div>
             </div>
           </div>

@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { burgers } from '../data/burgers';
+import { useBurgers } from '../context/BurgersContext';
 import BurgerCard from '../components/BurgerCard';
 
-const categories = ['всі', ...new Set(burgers.map((b) => b.category))];
-
 export default function Menu() {
+  const { burgers, loading } = useBurgers();
   const [activeCategory, setActiveCategory] = useState('всі');
+
+  const categories = ['всі', ...new Set(burgers.map((b) => b.category))];
 
   const filtered =
     activeCategory === 'всі'
@@ -32,11 +33,15 @@ export default function Menu() {
           ))}
         </div>
 
-        <div className="menu-grid">
-          {filtered.map((burger) => (
-            <BurgerCard key={burger.id} burger={burger} />
-          ))}
-        </div>
+        {loading ? (
+          <p style={{ textAlign: 'center', color: 'var(--gray-500)' }}>Завантаження меню...</p>
+        ) : (
+          <div className="menu-grid">
+            {filtered.map((burger) => (
+              <BurgerCard key={burger.id} burger={burger} />
+            ))}
+          </div>
+        )}
       </div>
     </main>
   );

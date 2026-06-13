@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom';
-import { burgers, advantages, whyUs, restaurant } from '../data/burgers';
+import { advantages, whyUs, restaurant } from '../data/burgers';
+import { useBurgers } from '../context/BurgersContext';
 import BurgerCarousel from '../components/BurgerCarousel';
 
 // Збільшуй версію після заміни файлу hero-burger.jpg — інакше браузер покаже стару кешовану картинку
-const HERO_IMAGE = `/images/hero-burger.jpg?v=2`;
+const HERO_IMAGE = `https://lh3.googleusercontent.com/d/1bMstOeFvKBGlmIRotHyPNI03drAXYUBz`;
 
 export default function Home() {
+  const { burgers } = useBurgers();
+
   return (
     <main>
       <section className="hero">

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { PHONE_PREFIX, formatUaPhone, validateUaPhone } from '../utils/phone';
 import Price from '../components/Price';
+import { createOrder, isFirebaseConfigured } from '../firebase/firestore';
 
 const TIME_SLOTS = [
   '12:00', '12:30', '13:00', '13:30', '14:00', '14:30',
@@ -96,6 +97,14 @@ export default function Checkout() {
     };
 
     try {
+      if (isFirebaseConfigured) {
+        const id = await createOrder(orderData);
+        setOrderId(id);
+        setSubmitted(true);
+        clearCart();
+        return;
+      }
+
       const res = await fetch('/api/orders', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
